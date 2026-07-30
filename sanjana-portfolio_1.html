@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjana Kumari — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDEFF2;
+    --paper-raised:#FFFFFF;
+    --ink:#1B2430;
+    --ink-soft:#565F6E;
+    --line:#D6DAE1;
+    --blue:#3B6E8F;
+    --blue-dim:#3B6E8F1a;
+    --copper:#B5651D;
+    --moss:#4C7A5D;
+    --moss-dim:#4C7A5D1a;
+    --radius:10px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,.mono{font-family:'JetBrains Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+
+  a{color:var(--blue);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  /* ---- top status bar ---- */
+  .statusbar{
+    background:var(--ink);
+    color:#EDEFF2;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    padding:8px 0;
+    letter-spacing:0.02em;
+  }
+  .statusbar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6FCF97;margin-right:6px;box-shadow:0 0 0 0 rgba(111,207,151,.5);animation:pulse 2s infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(111,207,151,.45);}
+    70%{box-shadow:0 0 0 6px rgba(111,207,151,0);}
+    100%{box-shadow:0 0 0 0 rgba(111,207,151,0);}
+  }
+
+  /* ---- hero ---- */
+  header.hero{padding:90px 0 70px;border-bottom:1px solid var(--line);}
+  .badge{
+    display:inline-block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    color:var(--ink-soft);
+    padding:5px 12px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  .badge b{color:var(--blue);}
+  .hero h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);
+    font-weight:700;
+    letter-spacing:-0.02em;
+    line-height:1.05;
+    margin-bottom:16px;
+  }
+  .hero .role{
+    font-size:1.15rem;
+    color:var(--ink-soft);
+    max-width:560px;
+    margin-bottom:28px;
+  }
+  .hero .role strong{color:var(--ink);}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:12px 22px;
+    border-radius:var(--radius);
+    border:1px solid var(--ink);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .btn-solid{background:var(--ink);color:var(--paper);}
+  .btn-solid:hover{background:#000;text-decoration:none;}
+  .btn-outline{background:transparent;color:var(--ink);}
+  .btn-outline:hover{background:var(--paper-raised);text-decoration:none;}
+
+  /* ---- section framing ---- */
+  section{padding:64px 0;border-bottom:1px solid var(--line);}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:34px;}
+  .sec-head .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    padding:3px 9px;
+    border-radius:6px;
+  }
+  .sec-head h2{font-size:1.6rem;letter-spacing:-0.01em;}
+
+  /* ---- about ---- */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;}
+  .about-grid p{color:var(--ink-soft);margin-bottom:14px;}
+  .facts{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+  .facts dt{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;margin-top:14px;}
+  .facts dt:first-child{margin-top:0;}
+  .facts dd{font-weight:500;}
+
+  /* ---- skills ---- */
+  .skill-group{margin-bottom:26px;}
+  .skill-group h3{font-size:.95rem;font-family:'Inter',sans-serif;font-weight:600;margin-bottom:12px;color:var(--ink-soft);}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    padding:6px 12px;
+    border-radius:6px;
+    border:1px solid var(--line);
+    background:var(--paper-raised);
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .chip .ver{font-size:10px;padding:1px 6px;border-radius:999px;font-weight:600;}
+  .ver.stable{background:var(--moss-dim);color:var(--moss);}
+  .ver.beta{background:var(--blue-dim);color:var(--blue);}
+
+  /* ---- projects (commit log) ---- */
+  .commit{
+    display:grid;
+    grid-template-columns:90px 1fr;
+    gap:20px;
+    padding:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .commit:first-of-type{border-top:none;}
+  .commit .hash{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--copper);
+    font-size:13px;
+    padding-top:2px;
+  }
+  .commit h3{font-size:1.15rem;margin-bottom:6px;font-family:'Space Grotesk',sans-serif;}
+  .commit p{color:var(--ink-soft);margin-bottom:12px;font-size:.95rem;}
+  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+  .stack span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:2px 8px;
+    border-radius:5px;
+  }
+  .commit .links a{font-size:13px;font-weight:600;margin-right:16px;}
+
+  /* ---- education / progress ---- */
+  .progress-track{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius);padding:24px;}
+  .progress-track .top{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);margin-bottom:10px;}
+  .bar{height:10px;background:var(--paper);border-radius:999px;overflow:hidden;border:1px solid var(--line);}
+  .bar-fill{height:100%;width:37.5%;background:linear-gradient(90deg,var(--blue),var(--moss));border-radius:999px;}
+  .edu-item{margin-top:22px;}
+  .edu-item h3{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin-bottom:3px;}
+  .edu-item span{color:var(--ink-soft);font-size:.9rem;}
+
+  /* ---- contact ---- */
+  footer{padding:70px 0 60px;}
+  footer h2{font-size:1.9rem;margin-bottom:12px;font-family:'Space Grotesk',sans-serif;}
+  footer p{color:var(--ink-soft);margin-bottom:28px;max-width:480px;}
+  .contact-links{display:flex;gap:16px;flex-wrap:wrap;}
+  .contact-links a{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    border:1px solid var(--line);
+    background:var(--paper-raised);
+    padding:10px 16px;
+    border-radius:var(--radius);
+  }
+  .contact-links a:hover{border-color:var(--ink);text-decoration:none;}
+  .foot-note{margin-top:50px;font-size:12px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;}
+
+  @media(max-width:720px){
+    .about-grid{grid-template-columns:1fr;}
+    .commit{grid-template-columns:1fr;}
+    .commit .hash{padding-top:0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .dot{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="wrap">
+    <span><span class="dot"></span>status: actively learning &amp; building</span>
+    <span>build v2.3.0-sem · last updated Jul 2026</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">🎓 <b>B.Tech CSE</b> · 2nd Year, Semester 3 · Manav Rachna University</span>
+    <h1 class="display">Sanjana Kumari</h1>
+    <p class="role">Computer Science undergrad who likes turning half-finished ideas into <strong>working code</strong>. Currently exploring data analysis, web development, and how they intersect — this page itself is one of the projects.</p>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-solid">View projects</a>
+      <a href="#contact" class="btn btn-outline">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">01</span><h2 class="display">About</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a second-year Computer Science student at Manav Rachna University, currently in my 3rd semester. My interest lies in web development and problem-solving — I enjoy the process of debugging something at 1 a.m. and finally seeing it work.</p>
+        <p>Outside of coursework, I'm building small projects to apply what I learn in class, and slowly getting comfortable with Git, databases, and modern web tools. Still early in the journey, but every project here is real and shipped by me.</p>
+      </div>
+      <dl class="facts">
+        <dt>University</dt><dd>Manav Rachna University</dd>
+        <dt>Program</dt><dd>B.Tech, Computer Science &amp; Engineering</dd>
+        <dt>Current stage</dt><dd>2nd Year · Semester 3</dd>
+        <dt>Focus areas</dt><dd>Web Dev, DSA</dd>
+        <dt>Based in</dt><dd>Delhi NCR, India</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">02</span><h2 class="display">Skills</h2></div>
+
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <div class="chips">
+        <span class="chip">C <span class="ver stable">stable</span></span>
+        <span class="chip">C++ <span class="ver stable">stable</span></span>
+        <span class="chip">Python <span class="ver stable">stable</span></span>
+        <span class="chip">JavaScript <span class="ver beta">beta</span></span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Web Development</h3>
+      <div class="chips">
+        <span class="chip">HTML5 <span class="ver stable">stable</span></span>
+        <span class="chip">CSS3 <span class="ver stable">stable</span></span>
+        <span class="chip">JavaScript (DOM) <span class="ver beta">beta</span></span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Data Analysis</h3>
+      <div class="chips">
+        <span class="chip">Pandas <span class="ver stable">stable</span></span>
+        <span class="chip">NumPy <span class="ver stable">stable</span></span>
+        <span class="chip">Matplotlib <span class="ver stable">stable</span></span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Currently in progress</h3>
+      <div class="chips">
+        <span class="chip">Data Structures &amp; Algorithms</span>
+        <span class="chip">Database Management Systems</span>
+        <span class="chip">AI & ML</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">03</span><h2 class="display">Projects</h2></div>
+
+    <div class="commit">
+      <div class="hash">#a3f9c1</div>
+      <div>
+        <h3>Waste Management Data Analysis</h3>
+        <p>A data analysis project studying waste generation and management patterns — cleaning raw data, computing trends, and visualizing key insights to highlight where waste management could improve.</p>
+        <div class="stack"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span></div>
+      </div>
+    </div>
+
+    <div class="commit">
+      <div class="hash">#7b21e4</div>
+      <div>
+        <h3>Campus Pollution Detection</h3>
+        <p>An environmental mini-project to detect and analyze pollution levels generated on campus during different events, comparing patterns across event types to flag high-impact activities.</p>
+        <div class="stack"><span>Python</span><span>Pandas</span><span>Matplotlib</span></div>
+      </div>
+    </div>
+
+    <div class="commit">
+      <div class="hash">#1d08a7</div>
+      <div>
+        <h3>This Portfolio Website</h3>
+        <p>A personal portfolio built from scratch to practice responsive layout, typography, and clean structure — you're looking at it right now.</p>
+        <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">04</span><h2 class="display">Education &amp; Progress</h2></div>
+
+    <div class="progress-track">
+      <div class="top"><span>B.Tech CSE — degree progress</span><span>Sem 3 / 8</span></div>
+      <div class="bar"><div class="bar-fill"></div></div>
+
+      <div class="edu-item">
+        <h3>Manav Rachna University</h3>
+        <span>B.Tech, Computer Science &amp; Engineering · 2024 – 2028 (Expected)</span>
+      </div>
+      <div class="edu-item">
+        <h3>Senior Secondary (12th Grade)</h3>
+        <span>Rani Jhansi Sarvodaya Kanya Vidyalaya · 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's connect</h2>
+    <p>Open to internship opportunities, collaborative projects, and conversations about web development. Reach out — I usually reply within a day.</p>
+    <div class="contact-links">
+      <a href="mailto:sanju.kumyadav505@gmail.com">✉ sanju.kumyadav505@gmail.com</a>
+      <a href="https://www.linkedin.com/in/sanjana-kumari-1b84563a2">↗ LinkedIn</a>
+      <a href="https://github.com/sanjukumyadav505">↗ GitHub</a>
+      <a href="#">↓ Download Resume</a>
+    </div>
+    <div class="foot-note">© 2026 Sanjana Kumari · built with HTML, CSS &amp; a lot of trial and error</div>
+  </div>
+</footer>
+
+</body>
+</html>
